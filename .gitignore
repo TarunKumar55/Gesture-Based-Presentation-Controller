@@ -1,0 +1,20 @@
+# Python virtual environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.idea/
+.vscode/
+
+# Local MediaPipe model cache
+hand_landmarker.task
+
+# Large local demo asset
+Demo.mp4
+from cvzone.HandTrackingModule impo.txt
+
+# Operating-system files
+.DS_Store
+Thumbs.db
