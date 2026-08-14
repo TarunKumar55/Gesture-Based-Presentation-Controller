@@ -1,20 +1,23 @@
-# Gesture-Based Presentation Controller
+# Gesture-Based Web & PowerPoint Controller
 
-A Python application that uses a webcam and hand gestures to control image-based presentation slides. Navigate between slides, use a pointer, draw annotations, and erase the latest drawing.
+Control a focused web browser or a locally running Microsoft PowerPoint slideshow with webcam-based hand gestures. The project uses MediaPipe hand tracking, OpenCV, and PyAutoGUI—no file upload is required.
 
 ## Features
 
-- Webcam-based hand tracking with MediaPipe and CVZone
-- Previous and next slide navigation
-- Pointer mode
-- Smoothed drawing annotations
-- Erase the latest drawing
+- Launcher to choose Web Control or PowerPoint Control
+- Real PowerPoint slideshow navigation with hand gestures
+- Browser back/forward navigation and fast scrolling
+- Smooth relative mouse control and pinch-to-click
+- Always-on-top webcam popup with detected gesture, finger pattern, and FPS
+- Console output for each newly detected command
+- Low-latency camera configuration and stabilized hand tracking
 
 ## Requirements
 
 - Windows
 - Python 3.13 or later
 - Webcam
+- Microsoft PowerPoint for PowerPoint control
 
 ## Installation
 
@@ -25,34 +28,56 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Run the project
+## Start the application
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe app.py
 ```
 
-Allow camera access if Windows asks. Press `q` while an application window is selected to exit.
+Choose **Control PowerPoint Slides** or **Control Web Browser**.
 
-## Gesture controls
+## PowerPoint control
 
-Keep your hand above the green horizontal line to change slides.
+1. Open your `.ppt` or `.pptx` file locally in Microsoft PowerPoint.
+2. Press `F5` to start Slide Show.
+3. Start this application and choose **Control PowerPoint Slides**.
+4. Click the PowerPoint slideshow window once to keep it focused.
+5. Use gestures above the green line in the webcam popup.
 
 | Gesture | Action |
 | --- | --- |
-| Thumb only | Previous slide |
-| Little finger only | Next slide |
-| Index + middle fingers | Pointer |
-| Index finger only | Draw |
-| Index + middle + ring fingers | Erase the latest drawing |
+| Index + middle fingers | Next slide |
+| Index + middle + ring fingers | Previous slide |
 
-## Slides
+## Web control
 
-Place PNG or JPG slide images in the `presentation` folder. The application loads them in natural numerical order, for example `1.png`, `2.png`, `10.png`.
+1. Start the application and choose **Control Web Browser**.
+2. Click the browser tab you want to control. The camera popup remains visible on top.
+3. Use browser commands above the green line and cursor control anywhere in the camera frame.
+
+| Gesture | Action |
+| --- | --- |
+| Index + middle fingers | Browser back |
+| Index + middle + ring fingers | Browser forward |
+| Closed fist | Scroll up |
+| Open palm | Scroll down |
+| Index finger only | Move mouse cursor |
+| Bring thumb and index fingertip together, then release | Click |
+
+The console prints detected commands, for example `Detected: Browser: Back` and `Detected: Pointer mode`. Repeated identical frames are not printed repeatedly.
+
+## Safety and usage notes
+
+- Press `q` while the controller popup is selected to exit it.
+- Moving the mouse to a screen corner activates a safety pause; move the physical mouse away from the corner before continuing.
+- For the best tracking, keep your full hand visible with the palm facing the camera and use good front lighting.
 
 ## Project structure
 
 ```text
-main.py             Main application
-presentation/       Slide images
+app.py              Controller selection screen
+ppt_controller.py   Real PowerPoint slideshow controller
+web_controller.py   Browser-control application
+hand_tracker.py     Stable MediaPipe hand-tracking wrapper
 requirements.txt    Python dependencies
 ```
